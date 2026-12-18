@@ -1,0 +1,75 @@
+<resources>
+    <string name="app_name">ppkevin Tasks</string>
+
+    <string name="ppkevin_system_badge">SISTEM OTOMASI PPKEVIN</string>
+    <string name="auth_title">ppkevin AI Task Sheet</string>
+    <string name="auth_subtitle">Jalankan antrean tugas otomatis dengan Gemini AI, terstruktur dalam sheet cloud yang selalu berlabel ppkevin.</string>
+    <string name="auth_feature_sheet_title">ppkevin Sheet Terstruktur</string>
+    <string name="auth_feature_sheet_desc">Kolom Tugas, Hasil, dan Status (Antre, Proses, Selesai, PERLU CEK).</string>
+    <string name="auth_feature_ai_title">ppkevin Gemini Engine</string>
+    <string name="auth_feature_ai_desc">Eksekusi batch otomatis dengan jeda rate-limit dan streaming real-time.</string>
+    <string name="auth_feature_cloud_title">ppkevin Cloud Sync</string>
+    <string name="auth_feature_cloud_desc">Riwayat tugas dan log eksekusi tersimpan aman di akun Google Anda.</string>
+    <string name="auth_checking_session">Memeriksa sesi ppkevin...</string>
+    <string name="auth_signing_in">Masuk ke sistem ppkevin...</string>
+    <string name="sign_in_with_google">Masuk dengan Google</string>
+
+    <string name="topbar_sheet_title">ppkevin Sheet</string>
+    <string name="topbar_system_title">Sistem ppkevin</string>
+    <string name="nav_sheet">Sheet</string>
+    <string name="nav_system">Sistem</string>
+
+    <string name="runner_card_title">Eksekusi Tugas Otomatis ppkevin</string>
+    <string name="action_run_auto">Jalankan Tugas Otomatis</string>
+    <string name="action_stop_runner">Hentikan Eksekusi</string>
+    <string name="action_new_task">Tugas</string>
+    <string name="action_add_first_task">Tambah Tugas Pertama</string>
+    <string name="action_run_ai">Jalankan AI</string>
+    <string name="action_rerun">Jalankan Ulang</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_export_tsv">Salin TSV Sheet</string>
+    <string name="action_sign_out">Keluar</string>
+
+    <string name="col_a_tugas">KOLOM A • TUGAS</string>
+    <string name="col_b_hasil">KOLOM B • HASIL PPKEVIN AI</string>
+
+    <string name="input_tugas_label">Kolom A: Tugas / Prompt</string>
+    <string name="input_tugas_placeholder">Contoh: Ringkas laporan penjualan minggu ini menjadi 3 poin tindakan...</string>
+    <string name="input_sheet_label">Label Sheet ppkevin</string>
+    <string name="template_prompts_label">Contoh cepat tugas ppkevin:</string>
+    <string name="reset_status_label">Reset status ke Antre</string>
+    <string name="reset_status_desc">Kosongkan hasil lama agar tugas diproses ulang otomatis</string>
+
+    <string name="loading_ppkevin_tasks">Memuat data ppkevin Sheet...</string>
+    <string name="empty_sheet_title">Belum ada baris tugas di ppkevin</string>
+    <string name="empty_sheet_desc">Tambahkan baris tugas pertama untuk dijalankan otomatis oleh mesin ppkevin Gemini AI.</string>
+    <string name="empty_filtered_tasks">Tidak ada baris tugas yang cocok dengan filter status atau sheet ini.</string>
+
+    <string name="ppkevin_engine_config_title">Konfigurasi Mesin ppkevin AI</string>
+    <string name="directive_label">Instruksi Sistem ppkevin</string>
+    <string name="skip_completed_label">Lewati status Selesai &amp; Proses</string>
+    <string name="skip_completed_desc">Menyamai logika Apps Script saat menjalankan antrean otomatis</string>
+    <string name="ppkevin_audit_log_title">Riwayat Eksekusi ppkevin</string>
+    <string name="empty_audit_log">Belum ada riwayat eksekusi. Jalankan tugas otomatis dari tab Sheet untuk mencatat log ppkevin.</string>
+
+    <string name="cd_hero_illustration">Ilustrasi alur otomatisasi tugas ppkevin AI</string>
+    <string name="cd_copy_result">Salin hasil ppkevin AI</string>
+    <string name="cd_toggle_result">Buka atau tutup hasil</string>
+    <string name="cd_edit_task">Edit baris tugas</string>
+    <string name="cd_delete_task">Hapus baris tugas</string>
+    <string name="cd_add_task">Tambah tugas baru</string>
+    <string name="cd_dismiss_banner">Tutup notifikasi</string>
+    <string name="cd_delete_log">Hapus log eksekusi</string>
+
+    <string name="action_create_setup">Buat Setup ppkevin</string>
+    <string name="action_apply_setup">Terapkan Setup ppkevin</string>
+    <string name="setup_sheet_badge">ppkevin • Wizard Setup</string>
+    <string name="setup_title">Setup Sistem &amp; Sheet ppkevin</string>
+    <string name="setup_subtitle">Siapkan struktur sheet, instruksi mesin AI, dan baris tugas awal secara otomatis dengan label ppkevin.</string>
+    <string name="setup_card_title">Setup Cepat Sistem ppkevin</string>
+    <string name="setup_card_desc">Buat konfigurasi sheet, instruksi AI, dan template tugas awal dalam satu langkah.</string>
+    <string name="setup_preset_label">Pilih Paket Setup ppkevin</string>
+    <string name="setup_auto_run_label">Jalankan AI otomatis setelah setup</string>
+    <string name="setup_auto_run_desc">Langsung proses semua baris setup baru menggunakan mesin ppkevin Gemini</string>
+</resources>

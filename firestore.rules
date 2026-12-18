@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidStatus(status) {
+      return status in ['Antre', 'Proses', 'Selesai', 'PERLU CEK'];
+    }
+
+    function isValidTriggerMode(mode) {
+      return mode in ['Otomatis', 'Manual', 'Retry'];
+    }
+
+    function isValidTask(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.systemLabel is string && data.systemLabel.size() >= 1 && data.systemLabel.size() <= 40 &&
+             data.tugas is string && data.tugas.size() >= 1 && data.tugas.size() <= 2000 &&
+             data.hasil is string && data.hasil.size() <= 15000 &&
+             data.status is string && isValidStatus(data.status) &&
+             data.sheetGroup is string && data.sheetGroup.size() >= 1 && data.sheetGroup.size() <= 60 &&
+             data.rowOrder is int && data.rowOrder >= 0 && data.rowOrder <= 1000000 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRunLog(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.systemLabel is string && data.systemLabel.size() >= 1 && data.systemLabel.size() <= 40 &&
+             data.triggerMode is string && isValidTriggerMode(data.triggerMode) &&
+             data.processedCount is int && data.processedCount >= 0 && data.processedCount <= 10000 &&
+             data.successCount is int && data.successCount >= 0 && data.successCount <= 10000 &&
+             data.needsCheckCount is int && data.needsCheckCount >= 0 && data.needsCheckCount <= 10000 &&
+             data.summary is string && data.summary.size() <= 500 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId}/tasks/{taskId} {
+      allow get: if isOwner(userId) && isValidId(taskId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(taskId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'systemLabel', 'tugas', 'hasil', 'status',
+                         'sheetGroup', 'rowOrder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'systemLabel', 'tugas', 'hasil', 'status',
+                         'sheetGroup', 'rowOrder', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidTask(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(taskId) &&
+                       isValidTask(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'tugas', 'hasil', 'status', 'sheetGroup', 'systemLabel', 'updatedAt'
+                         ]) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'hasil', 'status', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(taskId);
+    }
+
+    match /users/{userId}/run_logs/{logId} {
+      allow get: if isOwner(userId) && isValidId(logId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(logId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'systemLabel', 'triggerMode', 'processedCount',
+                         'successCount', 'needsCheckCount', 'summary', 'createdAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'systemLabel', 'triggerMode', 'processedCount',
+                         'successCount', 'needsCheckCount', 'summary', 'createdAt'
+                       ]) &&
+                       isValidRunLog(incoming(), userId);
+
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(logId);
+    }
+  }
+}

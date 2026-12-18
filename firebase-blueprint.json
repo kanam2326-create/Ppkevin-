@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "TaskSheetRow": {
+      "title": "TaskSheetRow",
+      "description": "A row in the ppkevin AI automated task sheet containing the prompt (Tugas), Gemini result (Hasil), and processing status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the task owner."
+        },
+        "systemLabel": {
+          "type": "string",
+          "description": "System brand label, always prefixed or set to ppkevin."
+        },
+        "tugas": {
+          "type": "string",
+          "description": "Task prompt (Kolom A: Tugas)."
+        },
+        "hasil": {
+          "type": "string",
+          "description": "Generated AI result or error message (Kolom B: Hasil)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Antre", "Proses", "Selesai", "PERLU CEK"],
+          "description": "Execution status (Kolom C: Status)."
+        },
+        "sheetGroup": {
+          "type": "string",
+          "description": "Sheet/category name grouping the task row."
+        },
+        "rowOrder": {
+          "type": "integer",
+          "description": "Sequential row index within the task sheet."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "systemLabel",
+        "tugas",
+        "hasil",
+        "status",
+        "sheetGroup",
+        "rowOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RunLog": {
+      "title": "RunLog",
+      "description": "Audit log of an automated or manual ppkevin Gemini batch execution.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "systemLabel": {
+          "type": "string",
+          "description": "System brand label (ppkevin)."
+        },
+        "triggerMode": {
+          "type": "string",
+          "enum": ["Otomatis", "Manual", "Retry"],
+          "description": "How the automation run was triggered."
+        },
+        "processedCount": {
+          "type": "integer",
+          "description": "Total tasks processed in the run."
+        },
+        "successCount": {
+          "type": "integer",
+          "description": "Tasks completed with Selesai status."
+        },
+        "needsCheckCount": {
+          "type": "integer",
+          "description": "Tasks flagged as PERLU CEK."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short execution summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "systemLabel",
+        "triggerMode",
+        "processedCount",
+        "successCount",
+        "needsCheckCount",
+        "summary",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/TaskSheetRow"
+      },
+      "description": "User-scoped automated task sheet rows."
+    },
+    "/users/{userId}/run_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/RunLog"
+      },
+      "description": "User-scoped ppkevin execution audit logs."
+    }
+  }
+}

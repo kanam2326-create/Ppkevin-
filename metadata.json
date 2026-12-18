@@ -1,0 +1,8 @@
+{
+  "name": "Remix ppkevin Tasks",
+  "description": "Automated AI task sheet runner and batch processor powered by ppkevin system",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
